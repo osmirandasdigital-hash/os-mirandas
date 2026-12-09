@@ -213,7 +213,7 @@
       capa: "conecta/ele/img/capa-ele-v2.png",
     }],
 
-    // Canal do WhatsApp (09/12/2026): cartão claro logo depois dos produtos
+    // Canal do WhatsApp (09/12/2026): cartão claro, o primeiro da página
     canal: {
       link: "https://whatsapp.com/channel/0029VbA6AcbF1YlbdA7OZM0i",
       selo: "Gratuito",
@@ -274,6 +274,12 @@
       href: c.quiz.link, icon: "quiz", title: c.quiz.titulo, sub: c.quiz.descricao, cls: "quiz", badge: c.quiz.selo,
     }));
   }
+  // Canal do WhatsApp em primeiro (pedido dos Mirandas em 09/12/2026)
+  if (c.canal && c.canal.link) {
+    nav.appendChild(linkItem({
+      href: c.canal.link, icon: "whatsapp", title: c.canal.titulo, sub: c.canal.descricao, cls: "quiz", badge: c.canal.selo,
+    }));
+  }
   for (const p of c.produtos) {
     if (!p.link) continue;
     const a = document.createElement("a");
@@ -290,11 +296,6 @@
     a.querySelector(".sub").textContent = p.descricao;
     a.querySelector(".cta span").textContent = p.chamada;
     nav.appendChild(a);
-  }
-  if (c.canal && c.canal.link) {
-    nav.appendChild(linkItem({
-      href: c.canal.link, icon: "whatsapp", title: c.canal.titulo, sub: c.canal.descricao, cls: "quiz", badge: c.canal.selo,
-    }));
   }
   if (c.whatsapp) {
     nav.appendChild(linkItem({

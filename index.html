@@ -213,6 +213,14 @@
       capa: "conecta/ele/img/capa-ele-v2.png",
     }],
 
+    // Canal do WhatsApp (09/12/2026): cartão claro logo depois dos produtos
+    canal: {
+      link: "https://whatsapp.com/channel/0029VbA6AcbF1YlbdA7OZM0i",
+      selo: "Gratuito",
+      titulo: "Nosso canal no WhatsApp",
+      descricao: "Uma reflexão por semana pra cuidar do casamento",
+    },
+
     // Teste gratuito (o primeiro da lista)
     quiz: {
       link: "",   // 09/12/2026: teste encerrado (sem retorno). Vazio = o cartão some. Antes: "teste/?utm_source=instagram&utm_medium=bio"
@@ -282,6 +290,11 @@
     a.querySelector(".sub").textContent = p.descricao;
     a.querySelector(".cta span").textContent = p.chamada;
     nav.appendChild(a);
+  }
+  if (c.canal && c.canal.link) {
+    nav.appendChild(linkItem({
+      href: c.canal.link, icon: "whatsapp", title: c.canal.titulo, sub: c.canal.descricao, cls: "quiz", badge: c.canal.selo,
+    }));
   }
   if (c.whatsapp) {
     nav.appendChild(linkItem({

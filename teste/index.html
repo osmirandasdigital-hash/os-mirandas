@@ -10,10 +10,10 @@
 <!-- JUNTOS OU CONECTADOS? · as perguntas ficam no Formy; no fim, o Formy manda para esta página com ?r=a|b|c (a frase que a pessoa escolheu).
      Sem ?r, a página leva direto ao teste no Formy (assim o link da bio pode ser sempre este). -->
 <script>
-// Endereço público do teste no Formy.
-const FORMY_URL = 'https://link.formy.cloud/496314af';
+// 09/12/2026: teste encerrado no Formy. Quem chega por link antigo vai para a página inicial,
+// que mostra o CONECTA ELA e o CONECTA ELE. (Antes: https://link.formy.cloud/496314af)
 const r = new URLSearchParams(location.search).get('r');
-if (!['a', 'b', 'c'].includes(r) && FORMY_URL) location.replace(FORMY_URL + location.search);
+if (!['a', 'b', 'c'].includes(r)) location.replace('../?utm_source=teste-encerrado');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
